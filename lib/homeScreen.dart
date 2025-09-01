@@ -49,87 +49,102 @@ class HomeScreen extends StatelessWidget {
 
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
-        child: Column(
-          children: [
-            // 🔔 Missing Punch Out Banner
-            _BannerCard(
-              message: "⚠ Punch out missing on 29th Aug 2025",
-              color: Colors.red.shade100,
-              textColor: Colors.red,
-            ),
-            const SizedBox(height: 16),
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 1000),
+            child: Column(
+              children: [
+                // 🔔 Missing Punch Out Banner
+                _BannerCard(
+                  message: "⚠ Punch out missing on 29th Aug 2025",
+                  color: Colors.red.shade100,
+                  textColor: Colors.red,
+                ),
+                const SizedBox(height: 16),
 
-            // 🕑 Punch Section
-            _PunchCard(controller: c),
-            const SizedBox(height: 20),
+                // 🕑 Punch Section
+                _PunchCard(controller: c),
+                const SizedBox(height: 20),
 
-            // 📢 Banner / Promo
-            _PromoBanner(),
-            const SizedBox(height: 20),
+                // 📢 Banner / Promo
+                _PromoBanner(),
+                const SizedBox(height: 20),
 
-            // 🗂️ Quick Actions Row
-            Row(
-              children: const [
-                Expanded(
-                  child: _ActionTile(
-                    title: "Leave",
-                    icon: Icons.calendar_today,
-                    color: Colors.indigo,
+                // 🗂️ Quick Actions Row
+                Row(
+                  children: const [
+                    Expanded(
+                      child: _ActionTile(
+                        title: "Leave",
+                        icon: Icons.calendar_today,
+                        color: Colors.indigo,
+                      ),
+                    ),
+                    SizedBox(width: 12),
+                    Expanded(
+                      child: _ActionTile(
+                        title: "My Expense",
+                        icon: Icons.attach_money,
+                        color: Colors.green,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 20),
+
+                // 👥 Team Section
+                _SectionHeader(title: "My Team", count: 7),
+                const SizedBox(height: 10),
+                SizedBox(
+                  height: 90,
+                  child: ListView(
+                    scrollDirection: Axis.horizontal,
+                    children: const [
+                      _TeamMember(name: "Prem", initials: "PD", status: true),
+                      _TeamMember(name: "Ajay", initials: "AM", status: false),
+                      _TeamMember(
+                        name: "Dhairya",
+                        initials: "DS",
+                        status: true,
+                      ),
+                      _TeamMember(name: "Aditi", initials: "AP", status: true),
+                    ],
                   ),
                 ),
-                SizedBox(width: 12),
-                Expanded(
-                  child: _ActionTile(
-                    title: "My Expense",
-                    icon: Icons.attach_money,
-                    color: Colors.green,
-                  ),
+                const SizedBox(height: 20),
+
+                // 📌 Quick Access
+                _SectionHeader(title: "Quick Access", count: 12),
+                const SizedBox(height: 12),
+                GridView.count(
+                  crossAxisCount: isWide ? 6 : 3,
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  crossAxisSpacing: 14,
+                  mainAxisSpacing: 14,
+                  children: const [
+                    _QuickTile(icon: Icons.article, label: "Circular"),
+                    _QuickTile(icon: Icons.forum, label: "Discussion"),
+                    _QuickTile(icon: Icons.shopping_cart, label: "Take Order"),
+                    _QuickTile(icon: Icons.map, label: "My Visits"),
+                    _QuickTile(icon: Icons.work, label: "Work Allocation"),
+                    _QuickTile(icon: Icons.inventory, label: "Assets"),
+                    _QuickTile(icon: Icons.task, label: "Tasks"),
+                    _QuickTile(icon: Icons.receipt, label: "Payslip"),
+                    _QuickTile(
+                      icon: Icons.insert_drive_file,
+                      label: "Documents",
+                    ),
+                    _QuickTile(
+                      icon: Icons.account_balance,
+                      label: "Tax Exemption",
+                    ),
+                    _QuickTile(icon: Icons.event, label: "Events"),
+                  ],
                 ),
               ],
             ),
-            const SizedBox(height: 20),
-
-            // 👥 Team Section
-            _SectionHeader(title: "My Team", count: 7),
-            const SizedBox(height: 10),
-            SizedBox(
-              height: 90,
-              child: ListView(
-                scrollDirection: Axis.horizontal,
-                children: const [
-                  _TeamMember(name: "Prem", initials: "PD", status: true),
-                  _TeamMember(name: "Ajay", initials: "AM", status: false),
-                  _TeamMember(name: "Dhairya", initials: "DS", status: true),
-                  _TeamMember(name: "Aditi", initials: "AP", status: true),
-                ],
-              ),
-            ),
-            const SizedBox(height: 20),
-
-            // 📌 Quick Access
-            _SectionHeader(title: "Quick Access", count: 12),
-            const SizedBox(height: 12),
-            GridView.count(
-              crossAxisCount: isWide ? 6 : 3,
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              crossAxisSpacing: 14,
-              mainAxisSpacing: 14,
-              children: const [
-                _QuickTile(icon: Icons.article, label: "Circular"),
-                _QuickTile(icon: Icons.forum, label: "Discussion"),
-                _QuickTile(icon: Icons.shopping_cart, label: "Take Order"),
-                _QuickTile(icon: Icons.map, label: "My Visits"),
-                _QuickTile(icon: Icons.work, label: "Work Allocation"),
-                _QuickTile(icon: Icons.inventory, label: "Assets"),
-                _QuickTile(icon: Icons.task, label: "Tasks"),
-                _QuickTile(icon: Icons.receipt, label: "Payslip"),
-                _QuickTile(icon: Icons.insert_drive_file, label: "Documents"),
-                _QuickTile(icon: Icons.account_balance, label: "Tax Exemption"),
-                _QuickTile(icon: Icons.event, label: "Events"),
-              ],
-            ),
-          ],
+          ),
         ),
       ),
     );
@@ -193,28 +208,34 @@ class _PunchCard extends StatelessWidget {
                 // Timer Circle
                 Expanded(
                   child: Obx(
-                    () => SizedBox(
-                      height: 250,
-                      width: 250,
-                      child: Stack(
-                        alignment: Alignment.center,
-                        children: [
-                          CircularProgressIndicator(
-                            value: 0.6,
-                            strokeWidth: 8,
-                            backgroundColor: Colors.grey.shade300,
-                            color: Colors.teal,
-                          ),
-                          Text(
-                            controller.timer.value,
-                            style: const TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 14,
+                    () =>
+                        // SizedBox(
+                        // height: 120,
+                        // width: 120,
+                        // child:
+                        Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            SizedBox(
+                              height: 150,
+                              width: 210,
+                              child: CircularProgressIndicator(
+                                value: 0.6,
+                                strokeWidth: 8,
+                                backgroundColor: Colors.grey.shade300,
+                                color: Colors.teal,
+                              ),
                             ),
-                          ),
-                        ],
-                      ),
-                    ),
+                            Text(
+                              controller.timer.value,
+                              style: const TextStyle(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 14,
+                              ),
+                            ),
+                          ],
+                        ),
+                    // ),
                   ),
                 ),
 

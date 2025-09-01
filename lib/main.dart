@@ -174,10 +174,6 @@ class AuthController extends GetxController {
     isVerifying.value = true;
     await Future.delayed(const Duration(milliseconds: 800));
 
-    // TODO: Replace with actual verify logic (Firebase/Backend)
-    // final credential = PhoneAuthProvider.credential(verificationId: _vid, smsCode: otp.value);
-    // await FirebaseAuth.instance.signInWithCredential(credential);
-
     isVerifying.value = false;
 
     // Navigate to next screen
